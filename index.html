@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ANOMA MINI SHOWCASE PAGE</title>
+<style>
+:root{--bg:#0b0c10;--panel:#10121a;--muted:#131620;--text:#e9e9f2;--sub:#b7bcc9;--accent:#ff3b62;--accent2:#ff6b6b;--stroke:#ff3b62}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#101116,#0b0c10);border-bottom:2px solid #ff3b6240}
+.header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;border-radius:8px;object-fit:cover;background:#0a0a0a;border:1px solid #333}
+.brand h1{margin:0;font-size:24px;letter-spacing:.6px;font-weight:800}
+.controls{display:flex;gap:12px;align-items:center}
+select{appearance:none;padding:10px 12px;border-radius:12px;border:2px solid #ff3b6240;background:#0f0f12;color:var(--text)}
+.btn{padding:10px 14px;border-radius:12px;border:2px solid #ff3b6240;background:#16161b;color:var(--text);cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,#ff516f,#ff3b62);color:#101014;border-color:transparent;font-weight:800}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* Made By (top-right) */
+.madeby{margin-left:12px;padding:8px 10px;border-radius:12px;border:2px solid #ff3b6240;background:#0f0f12;color:#ff9fb1;text-decoration:none;font-weight:700;letter-spacing:.3px}
+.madeby:hover{border-color:#ff3b62;color:#ffdbe4}
+
+/* Main */
+.container{max-width:1280px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 480px;gap:18px}
+@media(max-width:1100px){.container{grid-template-columns:1fr}}
+.card{background:var(--panel);border:2px solid var(--stroke);border-radius:16px;box-shadow:0 20px 55px rgba(0,0,0,.35)}
+.card h2{margin:0;padding:14px 16px;border-bottom:2px solid var(--stroke);font-size:14px;letter-spacing:.3px;color:#f1c3cf;text-transform:uppercase}
+.card .inner{padding:14px 16px}
+
+/* Poster preview */
+#posterWrap{display:flex;flex-direction:column;gap:10px}
+#poster{
+  width:100%;
+  aspect-ratio:16 / 9;
+  height:auto;
+  border:2px dashed #ff3b6240;
+  border-radius:12px;
+  background:#0e0f14;
+  overflow:hidden;
+}
+#poster object{width:100%;height:100%;display:block;border-radius:12px}
+#posterHelp{color:#c9b0b6;font-size:12px}
+
+/* Editor */
+.row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.row label{width:140px;color:var(--sub);font-size:13px}
+input[type="text"],input[type="url"],textarea{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #ff3b6240;background:#0f0f14;color:var(--text)}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px;border:2px solid #ff3b6240;border-radius:12px;background:#0f0f14}
+.item .thumb{width:64px;height:64px;border-radius:10px;border:2px solid #ff3b6240;background:#0b0f16;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.item .thumb img{max-width:100%;max-height:100%}
+.item .act{display:flex;gap:6px}
+.miniBtn{border:2px solid #ff3b6240;background:#121216;color:#ffdbe4;padding:6px 8px;border-radius:10px;cursor:pointer}
+.small{color:#c9b0b6;font-size:12px}
+
+/* Footer */
+footer{padding:18px;color:#c9b0b6}
+.footer-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:flex-start;align-items:center;padding:0 18px}
+footer a{color:#ff3b62;text-decoration:none}
+
+/* Hidden file input helper */
+.visually-hidden{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <a href="https://anoma.net/" target="_blank" rel="noopener">
+          <img id="logo" alt="Anoma logo"/>
+        </a>
+        <h1>ANOMA MINI SHOWCASE PAGE</h1>
+      </div>
+      <div class="controls">
+        <select id="langSel">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+        </select>
+        <button id="mixBtn" class="btn primary">🎛️ MIX (Poster Oluştur)</button>
+        <button id="dlSvg" class="btn" disabled>⬇︎ SVG (tıklanabilir)</button>
+        <button id="dlPng" class="btn" disabled>⬇︎ PNG</button>
+        <a id="madeBy" class="madeby" href="https://x.com/Keremannn" target="_blank" rel="noopener">MADE BY KEREMANNN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="card">
+      <h2 data-i18n="preview">Önizleme</h2>
+      <div class="inner" id="posterWrap">
+        <div id="poster"></div>
+        <div id="posterHelp" data-i18n-html="posterHelp">MIX'e bastığında, üstte başlık; altında her katkı için görsel + başlık + tıklanabilir X/Discord/GitHub ikonları olan <b>tek bir poster</b> üretilir. SVG indirirsen bağlantılar korunur; PNG'de bağlantılar kaybolur.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="add">Katkı Ekle</h2>
+      <div class="inner">
+        <div class="row"><label data-i18n="pageTitle">Sayfa Başlığı</label><input id="pageTitle" type="text" placeholder="Başlık"/></div>
+
+        <!-- Gizli input + çok dilli buton -->
+        <div class="row">
+          <label data-i18n="image">Görsel</label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button id="pickBtn" type="button" class="btn" data-i18n="pick">Görsel Seç</button>
+            <span id="fileName" class="small" data-i18n="noFile">Dosya seçilmedi</span>
+            <input id="img" type="file" accept="image/*" class="visually-hidden" />
+          </div>
+        </div>
+
+        <!-- Kısa başlık -> maxlength=40 -->
+        <div class="row">
+          <label data-i18n="title">Başlık</label>
+          <input id="title" type="text" placeholder="Kısa başlık" maxlength="40"/>
+        </div>
+
+        <div class="row"><label>Discord</label><input id="discord" type="url" placeholder="https://discord.com/channels/..."/></div>
+        <div class="row"><label>X</label><input id="x" type="url" placeholder="https://x.com/..."/></div>
+        <div class="row"><label>GitHub</label><input id="github" type="url" placeholder="https://github.com/..."/></div>
+        <div class="row" style="justify-content:flex-end"><button id="add" class="btn">+ <span data-i18n="addBtn">Ekle</span></button></div>
+
+        <h3 style="margin:10px 0;color:#f1c3cf" data-i18n="listTitle">Katkı Listesi</h3>
+        <div id="items" class="items"></div>
+        <div class="small" data-i18n="hint">Sırayı değiştir: ⬆⬇ • Düzenle: ✏️ • Sil: 🗑</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner"></div>
+  </footer>
+
+<script>
+'use strict';
+/* ===== Header logosu ===== */
+const LOGO_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><clipPath id='c'><circle cx='200' cy='200' r='170'/></clipPath></defs><rect width='400' height='400' fill='none'/><g clip-path='url(#c)'><path d='M200 40a160 160 0 1 0 0 320' fill='none' stroke='#ff3b62' stroke-width='80' stroke-linecap='round'/><path d='M320 80h40v40' fill='#a5a8ad'/><circle cx='200' cy='200' r='40' fill='#141418'/><path d='M200 140a60 60 0 0 0-60 60 60 60 0 0 0 60 60' fill='#141418'/></g></svg>`;
+const _logoEl=document.getElementById('logo');
+function _setSvgFallback(){ _logoEl.src='data:image/svg+xml;utf8,'+encodeURIComponent(LOGO_SVG); }
+_logoEl.onerror=()=>{ _logoEl.onerror=()=>{ _setSvgFallback(); }; _logoEl.src='anoma.jpg'; };
+_logoEl.src='anoma.png';
+
+/* ===== i18n ===== */
+const dict = {
+  tr:{preview:'Önizleme',add:'Katkı Ekle',pageTitle:'Sayfa Başlığı',image:'Görsel',title:'Başlık',addBtn:'Ekle',listTitle:'Katkı Listesi',hint:'Sırayı değiştir: ⬆⬇ • Düzenle: ✏️ • Sil: 🗑',mix:'MIX (Poster Oluştur)',dlSvg:'SVG (tıklanabilir)',dlPng:'PNG',phPage:'Başlık',phTitle:'Kısa başlık',phDiscord:'https://discord.com/channels/...',phX:'https://x.com/...',phGH:'https://github.com/...',posterHelp:"MIX'e bastığında, üstte başlık; altında her katkı için görsel + başlık + tıklanabilir X/Discord/GitHub ikonları olan <b>tek bir poster</b> üretilir. SVG indirirsen bağlantılar korunur; PNG'de bağlantılar kaybolur.", pick:'Görsel Seç', noFile:'Dosya seçilmedi'},
+  en:{preview:'Preview',add:'Add Contribution',pageTitle:'Page Title',image:'Image',title:'Title',addBtn:'Add',listTitle:'Items',hint:'Reorder: ⬆⬇ • Edit: ✏️ • Delete: 🗑',mix:'MIX (Make Poster)',dlSvg:'SVG (clickable)',dlPng:'PNG',phPage:'Title',phTitle:'Short title',phDiscord:'https://discord.com/channels/...',phX:'https://x.com/...',phGH:'https://github.com/...',posterHelp:'When you press MIX, the poster shows the page title on top, then for each contribution: image + title + clickable X/Discord/GitHub icons in a single poster. Links are preserved in SVG; PNG has no links.', pick:'Choose Image', noFile:'No file chosen'},
+  ru:{preview:'Предпросмотр',add:'Добавить вклад',pageTitle:'Заголовок страницы',image:'Изображение',title:'Заголовок',addBtn:'Добавить',listTitle:'Список',hint:'Порядок: ⬆⬇ • Ред.: ✏️ • Удал.: 🗑',mix:'MIX (Постер)',dlSvg:'SVG (кликабельно)',dlPng:'PNG',phPage:'Заголовок',phTitle:'Короткий заголовок',phDiscord:'https://discord.com/channels/...',phX:'https://x.com/...',phGH:'https://github.com/...',posterHelp:'Нажмите MIX: сверху будет заголовок страницы, ниже для каждого вклада — изображение, заголовок и кликабельные иконки X/Discord/GitHub в одном постере. В SVG ссылки сохраняются; в PNG — нет.', pick:'Выбрать изображение', noFile:'Файл не выбран'},
+  zh:{preview:'预览',add:'添加作品',pageTitle:'页面标题',image:'图片',title:'标题',addBtn:'添加',listTitle:'列表',hint:'排序: ⬆⬇ • 编辑: ✏️ • 删除: 🗑',mix:'MIX（生成海报）',dlSvg:'SVG（可点击）',dlPng:'PNG',phPage:'标题',phTitle:'简短标题',phDiscord:'https://discord.com/channels/...',phX:'https://x.com/...',phGH:'https://github.com/...',posterHelp:'点击 MIX：海报顶部显示页面标题；其下每个作品包含图片、标题和可点击的 X/Discord/GitHub 图标，生成一张海报。SVG 保留链接，PNG 不包含链接。', pick:'选择图片', noFile:'未选择文件'}
+};
+let lang='tr';
+const $=s=>document.querySelector(s);
+const pageTitle=$('#pageTitle'), img=$('#img'), title=$('#title'), discord=$('#discord'), x=$('#x'), github=$('#github');
+const addBtn=$('#add'), itemsEl=$('#items'), poster=$('#poster');
+const mixBtn=$('#mixBtn'), dlSvg=$('#dlSvg'), dlPng=$('#dlPng'), langSel=$('#langSel');
+const pickBtn=$('#pickBtn'), fileNameEl=$('#fileName');
+
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=(dict[lang]&&dict[lang][el.getAttribute('data-i18n')])||el.getAttribute('data-i18n') });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ el.innerHTML=(dict[lang]&&dict[lang][el.getAttribute('data-i18n-html')])||el.innerHTML });
+  pageTitle.placeholder=dict[lang].phPage; title.placeholder=dict[lang].phTitle; discord.placeholder=dict[lang].phDiscord; x.placeholder=dict[lang].phX; github.placeholder=dict[lang].phGH;
+  mixBtn.innerHTML='🎛️ '+dict[lang].mix; dlSvg.textContent='⬇︎ '+dict[lang].dlSvg; dlPng.textContent='⬇︎ '+dict[lang].dlPng;
+
+  if (pickBtn) pickBtn.textContent = dict[lang].pick;
+  if (fileNameEl && (!img.files || !img.files.length)) {
+    fileNameEl.textContent = dict[lang].noFile;
+  }
+}
+langSel.addEventListener('change',()=>{lang=langSel.value;applyI18n();renderList();});
+applyI18n();
+
+/* Dosya seç butonu, gizli input'u tetikler */
+pickBtn.addEventListener('click', ()=> img.click());
+img.addEventListener('change', ()=>{
+  fileNameEl.textContent = (img.files && img.files[0]) ? img.files[0].name : dict[lang].noFile;
+});
+
+/* ===== State & liste ===== */
+const MAX_TITLE = 40; // <<--- sınır
+const clampTitle = s => (s||'').slice(0, MAX_TITLE);
+
+const state={pageTitle:'',items:[]};
+
+addBtn.addEventListener('click',async()=>{
+  const file=img.files&&img.files[0];
+  if(!file){alert('Görsel seç / Select an image');return;}
+  const src=await fileToDataURL(file);
+  const t = clampTitle((title.value||'').trim());
+  state.items.push({title: t || 'Katkı', img:src, discord:(discord.value||'').trim(), x:(x.value||'').trim(), github:(github.value||'').trim()});
+  img.value=''; fileNameEl.textContent=dict[lang].noFile;
+  title.value=''; discord.value=''; x.value=''; github.value='';
+  renderList(); saveDraft();
+});
+function fileToDataURL(file){return new Promise(res=>{const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file);});}
+
+function renderList(){
+  itemsEl.innerHTML='';
+  state.items.forEach((it,i)=>{
+    const row=document.createElement('div'); row.className='item';
+    const th=document.createElement('div'); th.className='thumb';
+    const im=document.createElement('img'); im.src=it.img; th.appendChild(im);
+    const meta=document.createElement('div');
+    const tt=document.createElement('div'); tt.textContent=it.title;
+    const sm=document.createElement('small'); sm.className='small'; sm.textContent=shortLinks(it);
+    meta.append(tt,sm);
+    const act=document.createElement('div'); act.className='act';
+    act.append(
+      mini('⬆',()=>{ if(i>0){ swap(i,i-1); renderList(); saveDraft(); } }),
+      mini('⬇',()=>{ if(i<state.items.length-1){ swap(i,i+1); renderList(); saveDraft(); } }),
+      mini('✏️',()=>{ const nt=(prompt('Başlık (max 40)', it.title)||it.title).trim(); it.title=clampTitle(nt); renderList(); saveDraft(); }),
+      mini('🗑',()=>{ state.items.splice(i,1); renderList(); saveDraft(); })
+    );
+    row.append(th,meta,act); itemsEl.append(row);
+  });
+}
+function mini(t,fn){const b=document.createElement('button');b.className='miniBtn';b.textContent=t;b.onclick=fn;return b;}
+function swap(a,b){const t=state.items[a]; state.items[a]=state.items[b]; state.items[b]=t;}
+function shortLinks(it){const ps=[]; if(it.discord)ps.push('discord'); if(it.x)ps.push('x'); if(it.github)ps.push('gh'); return ps.length?('links: '+ps.join(' • ')):'—';}
+pageTitle.addEventListener('input',()=>{state.pageTitle=(pageTitle.value||'').trim(); saveDraft();});
+
+/* ===== MIX (Poster) – tıklanabilir metin linkler ===== */
+let lastSVG='';
+mixBtn.addEventListener('click',()=>{
+  const svg=buildPosterSVG(state);
+  lastSVG=svg;
+  showPoster(svg);
+  dlSvg.disabled=false; dlPng.disabled=false;
+});
+function xmlEsc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+function buildPosterSVG(data){
+  const W=1600,H=900,M=40,cols=5,gap=16;
+  const cardW=Math.floor((W-2*M-(cols-1)*gap)/cols), imgH=160, cardH=imgH+64;
+  const rowY0=140;
+  const title=xmlEsc(data.pageTitle||'Showcase');
+
+  const bg =
+    `<rect x='-1' y='-1' width='${W+2}' height='${H+2}' fill='#0b0c10'/>` +
+    `<rect x='-1' y='-1' width='${W+2}' height='${H+2}' fill='none' stroke='#ff3b62' stroke-width='2' vector-effect='non-scaling-stroke'/>`;
+
+  const head=`<text x='${W/2}' y='90' font-family='Inter,system-ui,Arial' font-weight='800' font-size='36' text-anchor='middle' fill='#ffffff'>${title}</text>`;
+
+  const linkText = (href, label, x, y) => href
+    ? `<a xlink:href="${xmlEsc(href)}" target="_blank">
+         <text x='${x}' y='${y}' font-family='Inter,system-ui,Arial' font-size='13' fill='#ffdbe4' text-decoration='underline'>${xmlEsc(label)}</text>
+       </a>`
+    : '';
+
+  const card = (it,i)=>{
+    const col=i%cols,row=Math.floor(i/cols);
+    const x0=M+col*(cardW+gap), y0=rowY0+row*(cardH+gap);
+    const clipId='imgc'+i;
+    const yLinks = y0+imgH+38;
+    return `
+      <g>
+        <rect x='${x0}' y='${y0}' width='${cardW}' height='${cardH}' rx='12' fill='#0f0f14' stroke='#ff3b62' stroke-width='2'/>
+        <clipPath id='${clipId}'><rect x='${x0+2}' y='${y0+2}' width='${cardW-4}' height='${imgH-4}' rx='10'/></clipPath>
+        <image href='${it.img}' x='${x0+2}' y='${y0+2}' width='${cardW-4}' height='${imgH-4}' preserveAspectRatio='xMidYMid slice' clip-path='url(#${clipId})'/>
+        <text x='${x0+12}' y='${y0+imgH+22}' font-family='Inter,system-ui,Arial' font-size='14' fill='#ffffff'>${xmlEsc(it.title||'')}</text>
+        ${linkText(it.x,'X',x0+12,yLinks)}
+        ${linkText(it.discord,'Discord',x0+60,yLinks)}
+        ${linkText(it.github,'GitHub',x0+140,yLinks)}
+      </g>`;
+  };
+
+  const body = (data.items||[]).map(card).join('');
+  return `<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1600' height='900' viewBox='0 0 1600 900' style='display:block;background:#0b0c10'>${bg}${head}${body}</svg>`;
+}
+
+function showPoster(svg){
+  poster.innerHTML='';
+  const obj=document.createElement('object');
+  obj.type='image/svg+xml';
+  obj.data='data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  obj.id='posterObj';
+  obj.style.width='100%';
+  obj.style.height='100%';
+  obj.style.display='block';
+  poster.append(obj);
+}
+
+/* indirmeler */
+dlSvg.addEventListener('click',()=>{ if(!lastSVG) return; const blob=new Blob([lastSVG],{type:'image/svg+xml'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='anoma_poster.svg'; a.click(); URL.revokeObjectURL(a.href); });
+dlPng.addEventListener('click',()=>{ if(!lastSVG) return; const url='data:image/svg+xml;utf8,'+encodeURIComponent(lastSVG); const imgEl=new Image(); imgEl.onload=()=>{ const canvas=document.createElement('canvas'); canvas.width=imgEl.width; canvas.height=imgEl.height; const ctx=canvas.getContext('2d'); ctx.fillStyle='#0b0c10'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(imgEl,0,0); const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download='anoma_poster.png'; a.click(); }; imgEl.src=url; });
+
+/* Kaydet/Yükle */
+function saveDraft(){ try{ localStorage.setItem('anoma_poster_draft', JSON.stringify(state)); }catch(_){} }
+(function load(){
+  try{
+    const s=localStorage.getItem('anoma_poster_draft');
+    if(s){
+      Object.assign(state, JSON.parse(s));
+      // Eski kayıtlardaki uzun başlıkları da güvenceye alın:
+      state.items = (state.items||[]).map(it=>({...it, title: clampTitle(it.title)}));
+      pageTitle.value=state.pageTitle||'';
+      renderList();
+    }
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
